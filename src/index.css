@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #081931;
+  --color-ink-deep: #061326;
+  --color-ink-muted: #42546e;
+  --color-azure: #0077e6;
+  --color-azure-bright: #0088ff;
+  --color-azure-dark: #005eb8;
+  --color-surface: #f5f7fa;
+  --color-rule: #dde3ec;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    color: #081931;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Offset anchor scrolls cleanly beneath the fixed header */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f7fa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8c4d4;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0077e6;
+}
