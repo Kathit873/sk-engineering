@@ -281,11 +281,7 @@ export default function PerspectiveTunnelHero({
             <span className="text-[#3EA6FF]">present</span> and beyond.
           </h1>
 
-          <p className="mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-[#D2E1F4] drop-shadow-[0_6px_24px_rgba(6,19,38,0.9)]">
-            Structural rehabilitation, injection grouting, waterproofing systems, industrial flooring, and protective coatings.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <button
               type="button"
               onClick={onOpenBooking}
