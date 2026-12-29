@@ -82,8 +82,8 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Advanced Epoxy, PU (Polyurethane), Polymer, and cementitious injection grouting to seal cracks and arrest water ingress.',
     description:
       'Advanced Epoxy, PU (Polyurethane), Polymer, and cementitious injection grouting to seal cracks and arrest water ingress — executed with our in-house high-pressure injection grouting pumps and 150-bar water-jet cleaning units.',
-    image: '/images/service-grouting.webp',
-    imageAlt: 'High-pressure injection grouting packers aligned along structural concrete joint',
+    image: '/images/real-leakage-solutions.webp',
+    imageAlt: 'Real S K Engineering site photo of brickbat coba terrace waterproofing and leakage solution preparation',
     specs: [
       { label: 'Grouts', value: 'Epoxy, PU, Polymer, Cementitious' },
       { label: 'Machinery', value: 'High-Pressure Pumps' },
