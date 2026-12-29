@@ -3,7 +3,6 @@ import { MotionConfig } from 'framer-motion'
 import { ContactBand } from './components/ContactBand'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Footer } from './components/Footer'
-import { Hero } from './components/Hero'
 import { InfrastructureSection } from './components/InfrastructureSection'
 import { Navbar } from './components/Navbar'
 import { PracticeSection } from './components/PracticeSection'
@@ -11,6 +10,7 @@ import { ProjectsSection } from './components/ProjectsSection'
 import { ScrollProgress } from './components/ScrollProgress'
 import { ServicesSection } from './components/ServicesSection'
 import { SiteVisitModal } from './components/SiteVisitModal'
+import PerspectiveTunnelHero from './components/ui/perspective-tunnel-hero'
 import { SERVICES } from './data/skData'
 
 export function App() {
@@ -34,7 +34,7 @@ export function App() {
         />
         <ScrollProgress />
         <main>
-          <Hero onOpenBooking={() => handleOpenBooking()} />
+          <PerspectiveTunnelHero onOpenBooking={() => handleOpenBooking()} />
           <PracticeSection />
           <ServicesSection
             selectedServiceId={selectedServiceId}
