@@ -2,6 +2,7 @@ import React from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Calendar, ChevronDown } from 'lucide-react'
 import { SERVICES, type DivisionId, getWhatsAppUrl } from '../data/skData'
+import { Reveal } from './Reveal'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
 interface ServicesSectionProps {
@@ -43,14 +44,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section Header + Direct Service Dropdown Selector */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-[#DDE3EC]">
-          <div className="max-w-2xl">
+          <Reveal className="max-w-2xl">
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0077E6]">
               Capabilities &amp; Services
             </h2>
             <p className="mt-3 font-display font-semibold tracking-[-0.025em] leading-[1.1] text-[clamp(2rem,4vw,3.1rem)] text-[#081931]">
               Two specialised divisions. Eight core disciplines.
             </p>
-          </div>
+          </Reveal>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             {/* Clean Native-Style Styled Dropdown for Instant Service Selection */}
@@ -238,11 +239,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 12, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.25 }}
-                className="bg-white border border-[#DDE3EC]"
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="bg-white border border-[#DDE3EC] overflow-hidden"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden bg-[#081931]">
                   <img

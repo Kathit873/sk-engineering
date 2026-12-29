@@ -2,6 +2,7 @@ import React from 'react'
 import { Calendar, Phone } from 'lucide-react'
 import { CONTACT, getCallUrl, getWhatsAppUrl } from '../data/skData'
 import { InstagramIcon } from './InstagramIcon'
+import { Reveal } from './Reveal'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
 interface ContactBandProps {
@@ -12,7 +13,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ onOpenBooking }) => {
   return (
     <section id="contact" className="bg-[#0077E6] text-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-        <div className="max-w-xl">
+        <Reveal className="max-w-xl">
           <h2 className="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.02em] leading-tight">
             Need a structural repair, waterproofing system, or coating quote?
           </h2>
@@ -23,9 +24,9 @@ export const ContactBand: React.FC<ContactBandProps> = ({ onOpenBooking }) => {
             </a>
             , or message us on WhatsApp.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+        <Reveal delay={0.12} className="flex flex-wrap items-center gap-3.5 shrink-0">
           <button
             type="button"
             onClick={onOpenBooking}
@@ -59,7 +60,7 @@ export const ContactBand: React.FC<ContactBandProps> = ({ onOpenBooking }) => {
           >
             <InstagramIcon className="h-4 w-4" />
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

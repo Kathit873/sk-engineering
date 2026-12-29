@@ -8,6 +8,7 @@ import { InfrastructureSection } from './components/InfrastructureSection'
 import { Navbar } from './components/Navbar'
 import { PracticeSection } from './components/PracticeSection'
 import { ProjectsSection } from './components/ProjectsSection'
+import { ScrollProgress } from './components/ScrollProgress'
 import { ServicesSection } from './components/ServicesSection'
 import { SiteVisitModal } from './components/SiteVisitModal'
 import { SERVICES } from './data/skData'
@@ -31,6 +32,7 @@ export function App() {
           onSelectService={setSelectedServiceId}
           onOpenBooking={handleOpenBooking}
         />
+        <ScrollProgress />
         <main>
           <Hero onOpenBooking={() => handleOpenBooking()} />
           <PracticeSection />
