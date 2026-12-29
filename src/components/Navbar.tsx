@@ -189,6 +189,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectService, onOpenBooking }
           </div>
 
           <a
+            href="#infrastructure"
+            className="text-sm font-medium text-[#2A3B54] hover:text-[#0077E6] transition-colors"
+          >
+            Capability
+          </a>
+
+          <a
             href="#projects"
             className="text-sm font-medium text-[#2A3B54] hover:text-[#0077E6] transition-colors"
           >
@@ -316,6 +323,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectService, onOpenBooking }
                 </AnimatePresence>
               </div>
 
+              <a
+                href="#infrastructure"
+                onClick={() => setMobileOpen(false)}
+                className="block py-3 text-base font-medium text-[#081931] border-b border-[#EEF2F7]"
+              >
+                Capability
+              </a>
               <a
                 href="#projects"
                 onClick={() => setMobileOpen(false)}

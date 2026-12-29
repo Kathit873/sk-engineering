@@ -113,6 +113,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenBooking }
             <ul className="space-y-2.5 text-sm text-[#C1D0E3]">
               <li><a href="#practice" className="hover:text-white transition-colors">Practice</a></li>
               <li><a href="#services" className="hover:text-white transition-colors">Services</a></li>
+              <li><a href="#infrastructure" className="hover:text-white transition-colors">Capability</a></li>
               <li><a href="#projects" className="hover:text-white transition-colors">Projects</a></li>
               <li><a href="#process" className="hover:text-white transition-colors">Process</a></li>
               <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
@@ -121,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenBooking }
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8095B2]">
-          <p>© {CURRENT_YEAR} S K Engineering. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} S K Engineering · Surat, Gujarat. All rights reserved.</p>
           <a href="#top" className="hover:text-white transition-colors">
             Back to top ↑
           </a>

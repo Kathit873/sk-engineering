@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
+import { InfrastructureSection } from './components/InfrastructureSection'
 import { Navbar } from './components/Navbar'
 import { PracticeSection } from './components/PracticeSection'
 import { ProcessSection } from './components/ProcessSection'
@@ -38,6 +39,7 @@ export function App() {
             onSelectService={setSelectedServiceId}
             onOpenBooking={handleOpenBooking}
           />
+          <InfrastructureSection />
           <ProjectsSection />
           <ProcessSection onOpenBooking={() => handleOpenBooking()} />
         </main>
