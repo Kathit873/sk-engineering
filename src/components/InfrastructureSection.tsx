@@ -27,6 +27,24 @@ export const InfrastructureSection: React.FC = () => {
           </div>
         </div>
 
+        {/* Real Site Scaffolding & Assessment Visual */}
+        <figure className="mt-12 mb-4 bg-[#F5F7FA] border border-[#DDE3EC]">
+          <div className="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-[#081931]">
+            <img
+              src="/images/real-building-scaffolding.webp"
+              alt="Multi-story building covered with green safety netting and scaffolding for structural condition assessment and rehabilitation"
+              width={830}
+              height={617}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+          <figcaption className="px-6 py-4 text-sm text-[#354861] border-t border-[#DDE3EC]">
+            Any type of structure needs periodical condition assessment and care — and this is where our role begins.
+          </figcaption>
+        </figure>
+
         {/* Clean 2x2 Architectural Capability Grid */}
         <div className="grid md:grid-cols-2 border-b border-[#DDE3EC]">
           {INFRASTRUCTURE_ITEMS.map((item, idx) => (

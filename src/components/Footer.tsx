@@ -28,6 +28,9 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenBooking }
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/12">
           <div className="lg:col-span-4 space-y-5">
             <SkLogo variant="light" />
+            <p className="text-sm font-medium text-white/95">
+              {CONTACT.tagline}.
+            </p>
             <p className="text-sm leading-relaxed text-[#A8BBD4] max-w-xs">
               Structural rehabilitation, injection grouting, waterproofing systems, PU parking flooring, and protective coatings.
             </p>
@@ -115,7 +118,6 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenBooking }
               <li><a href="#services" className="hover:text-white transition-colors">Services</a></li>
               <li><a href="#infrastructure" className="hover:text-white transition-colors">Capability</a></li>
               <li><a href="#projects" className="hover:text-white transition-colors">Projects</a></li>
-              <li><a href="#process" className="hover:text-white transition-colors">Process</a></li>
               <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
             </ul>
           </div>

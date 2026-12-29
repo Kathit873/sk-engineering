@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { MotionConfig } from 'framer-motion'
+import { ContactBand } from './components/ContactBand'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { InfrastructureSection } from './components/InfrastructureSection'
 import { Navbar } from './components/Navbar'
 import { PracticeSection } from './components/PracticeSection'
-import { ProcessSection } from './components/ProcessSection'
 import { ProjectsSection } from './components/ProjectsSection'
 import { ServicesSection } from './components/ServicesSection'
 import { SiteVisitModal } from './components/SiteVisitModal'
@@ -41,7 +41,7 @@ export function App() {
           />
           <InfrastructureSection />
           <ProjectsSection />
-          <ProcessSection onOpenBooking={() => handleOpenBooking()} />
+          <ContactBand onOpenBooking={() => handleOpenBooking()} />
         </main>
         <Footer
           onSelectService={setSelectedServiceId}

@@ -29,6 +29,7 @@ export const CONTACT = {
   instagramUrl: 'https://www.instagram.com/skengineering_official/',
   siteUrl: 'https://www.skeinfracare.in',
   city: 'Surat, Gujarat',
+  tagline: 'Engineering the past, present and beyond',
 }
 
 export function getCallUrl(): string {
@@ -133,8 +134,8 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'High-durability exterior painting and protective wall coatings.',
     description:
       'High-durability exterior painting and protective wall coatings — applied cleanly using our in-house 150-bar water-jet surface cleaning units, airless spray systems, and 30,000+ sq. ft. of ready-to-deploy scaffolding.',
-    image: '/images/service-exterior-paint.webp',
-    imageAlt: 'Contemporary commercial building facade with bright white and deep navy exterior coating',
+    image: '/images/real-exterior-paint.webp',
+    imageAlt: 'Real S K Engineering site photo showing weatherproof exterior wall paint on a residential building',
     specs: [
       { label: 'Application', value: 'Airless Spray Systems' },
       { label: 'Cleaning', value: '150-bar Water-Jet' },
@@ -159,8 +160,8 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Complete waterproofing solutions tailored for new residential, commercial, and industrial constructions.',
     description:
       'Complete waterproofing solutions tailored for new residential, commercial, and industrial constructions — protecting foundations, basements, podiums, wet areas, tanks, and terraces right from the construction stage.',
-    image: '/images/service-waterproofing.webp',
-    imageAlt: 'Water beading cleanly off a freshly sealed waterproofed concrete terrace surface',
+    image: '/images/real-terrace-waterproofing.webp',
+    imageAlt: 'Real S K Engineering site photo of a white waterproofed rooftop terrace surface',
     specs: [
       { label: 'Coverage', value: 'Foundation to Terrace' },
       { label: 'Sectors', value: 'Residential, Commercial, Industrial' },
@@ -300,37 +301,6 @@ export const INFRASTRUCTURE_ITEMS: InfrastructureItem[] = [
   },
 ]
 
-export const PROCESS_PHASES = [
-  {
-    phase: '01',
-    title: 'Site Inspection & Diagnosis',
-    description:
-      'We examine spalling, exposed reinforcement, cracks, joints, and active seepage paths to isolate true structural causes before recommending any repair.',
-    deliverable: 'Inspection Assessment',
-  },
-  {
-    phase: '02',
-    title: 'System Selection & Specification',
-    description:
-      'Matching the right Epoxy, PU, Polymer, or cementitious repair system, waterproofing membrane, or coating build to the site’s load and exposure.',
-    deliverable: 'Scope & Material Plan',
-  },
-  {
-    phase: '03',
-    title: 'Mobilization & Execution',
-    description:
-      'Rapid mobilization with our in-house scaffolding, formwork, BOSCH & HILTI anchoring fleet, 150-bar water-jet prep, and strict PPE safety compliance.',
-    deliverable: 'Supervised Site Execution',
-  },
-  {
-    phase: '04',
-    title: 'Testing & Handover',
-    description:
-      'Quality verification supported by structural consultants and testing laboratories, ensuring clean finishes and dependable long-term performance.',
-    deliverable: 'Verified Project Handover',
-  },
-]
-
 export const SHOWCASE_PROJECTS = [
   {
     id: 'p1',
@@ -343,6 +313,24 @@ export const SHOWCASE_PROJECTS = [
   },
   {
     id: 'p2',
+    title: 'Weatherproof Exterior Wall Paint',
+    category: 'rehab' as DivisionId,
+    tag: 'Exterior Paints',
+    location: 'Real Site Photo',
+    image: '/images/real-exterior-paint.webp',
+    highlight: 'High-durability exterior painting and protective weatherproof wall coating across residential elevations.',
+  },
+  {
+    id: 'p3',
+    title: 'Terrace Waterproofing System',
+    category: 'new-project' as DivisionId,
+    tag: 'Waterproofing',
+    location: 'Real Site Photo',
+    image: '/images/real-terrace-waterproofing.webp',
+    highlight: 'Seamless white protective rooftop waterproofing finished cleanly across parapet coves and slab area.',
+  },
+  {
+    id: 'p4',
     title: 'Structural Slab Repairs & Restoration',
     category: 'rehab' as DivisionId,
     tag: 'RCC Rehabilitation',
@@ -351,8 +339,35 @@ export const SHOWCASE_PROJECTS = [
     highlight: 'Spalled RCC ceiling slab chipped back with in-house steel props supporting reinforcement restoration.',
   },
   {
-    id: 'p3',
-    title: 'Column Structural Repair & Rebar Exposure',
+    id: 'p5',
+    title: 'Column Micro-Concrete Jacketing & Shuttering',
+    category: 'rehab' as DivisionId,
+    tag: 'Structural Strengthening',
+    location: 'Real Site Photo',
+    image: '/images/real-column-jacketing.webp',
+    highlight: 'Precision column reinforcement tying, formwork shuttering, and structural strengthening on an active site.',
+  },
+  {
+    id: 'p6',
+    title: 'Full-Height Scaffolding & Condition Assessment',
+    category: 'rehab' as DivisionId,
+    tag: 'Site Mobilization',
+    location: 'Real Site Photo',
+    image: '/images/real-building-scaffolding.webp',
+    highlight: 'Multi-story scaffolding and safety net mobilization for periodical structural condition assessment and care.',
+  },
+  {
+    id: 'p7',
+    title: 'Structural Beam & Masonry Addition Works',
+    category: 'new-project' as DivisionId,
+    tag: 'Civil & Rebar Fixing',
+    location: 'Real Site Photo',
+    image: '/images/real-beam-addition.webp',
+    highlight: 'Precision structural additions, masonry tie-ins, and extended column rebar alignment works.',
+  },
+  {
+    id: 'p8',
+    title: 'Column Reinforcement Exposure & Rebar Repair',
     category: 'rehab' as DivisionId,
     tag: 'Civil & Rebar Fixing',
     location: 'Real Site Photo',
@@ -360,30 +375,12 @@ export const SHOWCASE_PROJECTS = [
     highlight: 'Reinforced concrete column exposed carefully to inspect corrosion and execute strengthening restoration.',
   },
   {
-    id: 'p4',
+    id: 'p9',
     title: 'Ceiling & Corridor Concrete Restoration',
     category: 'rehab' as DivisionId,
     tag: 'Structural Rehab',
     location: 'Real Site Photo',
     image: '/images/real-corridor-spalling.webp',
     highlight: 'Overhead corridor slab and beam concrete deterioration opened and prepared for engineered rehabilitation.',
-  },
-  {
-    id: 'p5',
-    title: 'New-Build Waterproofing Systems',
-    category: 'new-project' as DivisionId,
-    tag: 'Waterproofing',
-    location: 'Residential & Commercial',
-    image: '/images/service-waterproofing.webp',
-    highlight: 'Complete waterproofing solutions tailored for new residential, commercial, and industrial constructions.',
-  },
-  {
-    id: 'p6',
-    title: 'Sports & Protective Coatings',
-    category: 'new-project' as DivisionId,
-    tag: 'Sports Coatings',
-    location: 'Courts & Industrial',
-    image: '/images/service-sports-coating.webp',
-    highlight: 'High-performance surface coatings for sports courts and specialized industrial environments.',
   },
 ]

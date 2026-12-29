@@ -21,16 +21,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               transition={{ duration: 0.5 }}
               className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3EA6FF] mb-6"
             >
-              S K Engineering
+              S K Engineering · Surat
             </motion.p>
 
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08 }}
-              className="font-display font-semibold tracking-[-0.03em] leading-[1.06] text-[clamp(2.4rem,4.6vw,4rem)] text-white"
+              className="font-display font-semibold tracking-[-0.03em] leading-[1.05] text-[clamp(2.5rem,4.8vw,4.15rem)] text-white"
             >
-              Restoring strength to concrete. Protecting what comes next.
+              Engineering the past, present and beyond.
             </motion.h1>
 
             <motion.p
