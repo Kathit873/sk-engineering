@@ -1,17 +1,19 @@
 import React from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
+import { Calendar, ChevronDown } from 'lucide-react'
 import { SERVICES, type DivisionId, getWhatsAppUrl } from '../data/skData'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
 interface ServicesSectionProps {
   selectedServiceId: string
   onSelectService: (serviceId: string) => void
+  onOpenBooking: (preselectServiceId?: string) => void
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   selectedServiceId,
   onSelectService,
+  onOpenBooking,
 }) => {
   const [divisionFilter, setDivisionFilter] = React.useState<'all' | DivisionId>('all')
 
@@ -191,11 +193,23 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                                     <img
                                       src={service.image}
                                       alt={service.imageAlt}
+                                      width={1152}
+                                      height={864}
+                                      loading="lazy"
+                                      decoding="async"
                                       className="h-full w-full object-cover"
                                     />
                                   </div>
 
-                                  <div className="pt-1 flex flex-wrap items-center gap-6">
+                                  <div className="pt-1 flex flex-wrap items-center gap-5">
+                                    <button
+                                      type="button"
+                                      onClick={() => onOpenBooking(service.id)}
+                                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#081931] hover:text-[#0077E6] transition-colors cursor-pointer"
+                                    >
+                                      <Calendar className="h-4 w-4 text-[#0077E6]" />
+                                      Book Site Visit
+                                    </button>
                                     <a
                                       href={getWhatsAppUrl(service.title)}
                                       target="_blank"
@@ -234,6 +248,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   <img
                     src={activeService.image}
                     alt={activeService.imageAlt}
+                    width={1152}
+                    height={864}
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -259,15 +276,20 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     ))}
                   </dl>
 
-                  <div className="mt-7 pt-6 border-t border-[#DDE3EC] flex items-center justify-between">
-                    <span className="text-xs text-[#5B6D85]">
-                      Typical use: {activeService.idealFor.slice(0, 2).join(', ')}
-                    </span>
+                  <div className="mt-7 pt-6 border-t border-[#DDE3EC] flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onOpenBooking(activeService.id)}
+                      className="inline-flex items-center gap-2 bg-[#081931] hover:bg-[#0077E6] text-white px-5 py-2.5 text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+                    >
+                      <Calendar className="h-3.5 w-3.5" />
+                      Book Site Visit
+                    </button>
                     <a
                       href={getWhatsAppUrl(activeService.title)}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#081931] hover:bg-[#0077E6] text-white px-5 py-2.5 text-xs font-semibold tracking-wide transition-colors"
+                      className="inline-flex items-center gap-2 border border-[#081931] hover:border-[#0077E6] text-[#081931] hover:text-[#0077E6] px-5 py-2.5 text-xs font-semibold tracking-wide transition-colors"
                     >
                       <WhatsAppIcon className="h-3.5 w-3.5" />
                       WhatsApp Us

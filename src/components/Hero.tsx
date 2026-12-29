@@ -1,10 +1,14 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
-import { HERO_IMAGE, getWhatsAppUrl } from '../data/skData'
+import { Calendar, Phone } from 'lucide-react'
+import { CONTACT, HERO_IMAGE, getCallUrl, getWhatsAppUrl } from '../data/skData'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  onOpenBooking: () => void
+}
+
+export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
   return (
     <section id="top" className="relative pt-20 bg-[#081931] text-white overflow-hidden">
       <div className="grid lg:grid-cols-12 min-h-[calc(100svh-80px)]">
@@ -42,15 +46,16 @@ export const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24 }}
-              className="mt-10 flex flex-wrap items-center gap-6"
+              className="mt-10 flex flex-wrap items-center gap-5"
             >
-              <a
-                href="#services"
-                className="inline-flex items-center gap-2.5 bg-[#0077E6] hover:bg-[#198CFF] text-white px-7 py-3.5 text-sm font-medium transition-colors"
+              <button
+                type="button"
+                onClick={onOpenBooking}
+                className="inline-flex items-center gap-2.5 bg-[#0077E6] hover:bg-[#198CFF] text-white px-7 py-3.5 text-sm font-medium transition-colors cursor-pointer"
               >
-                Explore Services
-                <ArrowRight className="h-4 w-4" />
-              </a>
+                <Calendar className="h-4 w-4" />
+                Book a Site Visit
+              </button>
 
               <a
                 href={getWhatsAppUrl()}
@@ -59,7 +64,15 @@ export const Hero: React.FC = () => {
                 className="inline-flex items-center gap-2 text-sm font-medium text-white border-b border-white/45 hover:border-[#3EA6FF] hover:text-[#3EA6FF] pb-1 transition-colors"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                Contact on WhatsApp
+                WhatsApp
+              </a>
+
+              <a
+                href={getCallUrl()}
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#C5D4E8] hover:text-white transition-colors"
+              >
+                <Phone className="h-4 w-4 text-[#3EA6FF]" />
+                {CONTACT.whatsappDisplay}
               </a>
             </motion.div>
           </div>
@@ -90,6 +103,10 @@ export const Hero: React.FC = () => {
           <img
             src={HERO_IMAGE}
             alt="Modern reinforced concrete architecture with crisp white geometry against a deep dark blue sky"
+            width={1344}
+            height={756}
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#081931]/55 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#081931]/30 lg:via-transparent lg:to-transparent" />

@@ -1,5 +1,6 @@
 import React from 'react'
-import { CONTACT, SERVICES, getWhatsAppUrl } from '../data/skData'
+import { Calendar, Phone } from 'lucide-react'
+import { CONTACT, SERVICES, getCallUrl, getWhatsAppUrl } from '../data/skData'
 import { InstagramIcon } from './InstagramIcon'
 import { SkLogo } from './SkLogo'
 import { WhatsAppIcon } from './WhatsAppIcon'
@@ -8,9 +9,10 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 interface FooterProps {
   onSelectService: (serviceId: string) => void
+  onOpenBooking: () => void
 }
 
-export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
+export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenBooking }) => {
   const rehab = SERVICES.filter((s) => s.division === 'rehab')
   const newProj = SERVICES.filter((s) => s.division === 'new-project')
 
@@ -31,13 +33,20 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
             </p>
             <div className="flex flex-col gap-2.5 pt-1">
               <a
+                href={getCallUrl()}
+                className="inline-flex items-center gap-2 text-sm text-white hover:text-[#3EA6FF] transition-colors"
+              >
+                <Phone className="h-4 w-4 text-[#3EA6FF]" />
+                {CONTACT.whatsappDisplay}
+              </a>
+              <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-white hover:text-[#3EA6FF] transition-colors"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#3EA6FF]" />
-                WhatsApp: {CONTACT.whatsappDisplay}
+                WhatsApp Chat
               </a>
               <a
                 href={CONTACT.instagramUrl}
@@ -48,6 +57,14 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
                 <InstagramIcon className="h-4 w-4 text-[#3EA6FF]" />
                 {CONTACT.instagramHandle}
               </a>
+              <button
+                type="button"
+                onClick={onOpenBooking}
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#3EA6FF] hover:text-white transition-colors pt-1 cursor-pointer w-fit"
+              >
+                <Calendar className="h-4 w-4" />
+                Book a Site Visit
+              </button>
             </div>
           </div>
 

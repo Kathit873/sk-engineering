@@ -18,10 +18,10 @@ export interface ServiceItem {
   badge: string
 }
 
-export const HERO_IMAGE = '/images/hero-architecture.jpg'
+export const HERO_IMAGE = '/images/hero-architecture.webp'
 
 /**
- * Single source of truth for S K Engineering's WhatsApp & Instagram contact links.
+ * Single source of truth for S K Engineering's phone, WhatsApp & Instagram contact links.
  * Update `whatsappNumber` (country code + number, digits only) if needed.
  */
 export const CONTACT = {
@@ -29,12 +29,19 @@ export const CONTACT = {
   whatsappDisplay: '+91 98252 35443',
   instagramHandle: '@skengineering_official',
   instagramUrl: 'https://www.instagram.com/skengineering_official/',
+  siteUrl: 'https://www.skeinfracare.in',
 }
 
-export function getWhatsAppUrl(topic?: string): string {
-  const message = topic
-    ? `Hello S K Engineering, I would like to enquire about ${topic}.`
-    : `Hello S K Engineering, I would like to discuss a structural engineering / waterproofing project.`
+export function getCallUrl(): string {
+  return `tel:+${CONTACT.whatsappNumber}`
+}
+
+export function getWhatsAppUrl(topic?: string, customMessage?: string): string {
+  const message =
+    customMessage ??
+    (topic
+      ? `Hello S K Engineering, I would like to enquire about ${topic}.`
+      : `Hello S K Engineering, I would like to discuss a structural engineering / waterproofing project.`)
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`
 }
 
@@ -49,7 +56,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Restoring load capacity, arresting corrosion, extending structural service life.',
     description:
       'Comprehensive structural assessment and engineered restoration for ageing or distressed reinforced concrete structures. From spalling removal and rust passivation to micro-concrete jacketing and polymer-modified mortars, every intervention is tailored to structural demand.',
-    image: '/images/service-rcc-rehab.jpg',
+    image: '/images/service-rcc-rehab.webp',
     imageAlt: 'Reinforced concrete column structural rehabilitation with precision steel rebar fixing',
     specs: [
       { label: 'Focus', value: 'Columns, Beams, Slabs' },
@@ -78,7 +85,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Stopping active seepage at the source through high-pressure precision injection.',
     description:
       'Targeted diagnostics and zero-guesswork remediation for stubborn water ingress in basements, retaining walls, sunken slabs, lift pits, and overhead tanks. We deploy PU foam, epoxy resin, and cementitious crystalline injection grouts to permanently seal deep capillary networks and active cracks.',
-    image: '/images/service-grouting.jpg',
+    image: '/images/service-grouting.webp',
     imageAlt: 'Precision structural expansion joint and metallic injection grouting packer system',
     specs: [
       { label: 'Chemistry', value: 'Hydrophilic PU / Epoxy' },
@@ -107,7 +114,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Engineered structural anchoring, retrofitting, and architectural civil precision.',
     description:
       'Seamless integration of structural civil execution with certified chemical rebar anchoring, shear connectors, structural alterations, and architectural finishing works. Built to tight plumb, level, and pull-out load tolerances for commercial fit-outs and structural upgrades.',
-    image: '/images/service-civil-works.jpg',
+    image: '/images/service-civil-works.webp',
     imageAlt: 'Modern architectural concrete columns and clean cantilevered structural framing',
     specs: [
       { label: 'Anchoring', value: 'Chemical Epoxy Rebar' },
@@ -136,7 +143,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Breathable, UV-stable architectural armour engineered for harsh climates.',
     description:
       'More than colour — our exterior coating envelopes act as a weatherproof, elastomeric shield resisting monsoon driving rain, carbonation, UV fade, and microbial growth. Paired with crack-bridging putty and alkali-resistant primers for crisp, enduring architectural facades.',
-    image: '/images/service-exterior-paint.jpg',
+    image: '/images/service-exterior-paint.webp',
     imageAlt: 'Contemporary white and dark blue freshly coated commercial building exterior facade',
     specs: [
       { label: 'System', value: 'Elastomeric / Acrylic' },
@@ -165,7 +172,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Monolithic defense engineered into the building envelope from day one.',
     description:
       'Designing and executing end-to-end waterproofing assemblies for new residential, commercial, and infrastructure developments — covering foundations, raft slabs, retaining walls, podium decks, wet areas, swimming pools, and terraces using verified membrane and liquid-applied technologies.',
-    image: '/images/service-waterproofing.jpg',
+    image: '/images/service-waterproofing.webp',
     imageAlt: 'Crystal clear water droplets beading off dark blue waterproofed concrete terrace',
     specs: [
       { label: 'Options', value: 'PU / APP / TPO / HDPE' },
@@ -194,7 +201,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Flexible watertight geometry built to absorb thermal and seismic movement.',
     description:
       'Buildings breathe, expand, and shift. We engineer watertight expansion joint assemblies, construction joint waterstops, and traffic-grade joint sealants that maintain full structural movement capability without tearing, leaking, or spalling joint edges under wheel loads.',
-    image: '/images/service-grouting.jpg',
+    image: '/images/service-grouting.webp',
     imageAlt: 'Architectural expansion joint system aligned between precision concrete slabs',
     specs: [
       { label: 'Movement', value: '±25% to ±50% Class' },
@@ -223,7 +230,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Seamless, abrasion-proof, tyre-squeal-free traffic & factory surfaces.',
     description:
       'High-build polyurethane and epoxy flooring engineered for multi-level car parks, ramps, warehouses, cleanrooms, and manufacturing bays. Delivers superior chemical resistance, slip-controlled traction, vibrant zoning colours, and razor-sharp reflective lane markings.',
-    image: '/images/service-pu-flooring.jpg',
+    image: '/images/service-pu-flooring.webp',
     imageAlt: 'Glossy multi-level underground PU car parking deck with vivid azure bays and crisp white lines',
     specs: [
       { label: 'System Build', value: '1.5mm – 5.0mm Multi-Coat' },
@@ -252,7 +259,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Championship-grade cushioned surfaces and industrial protective barriers.',
     description:
       'All-weather cushioned acrylic and PU athletic surfacing engineered for basketball, tennis, pickleball, badminton, and multi-sport courts — alongside specialised anti-corrosive, chemical-resistant, and cool-roof protective coatings for demanding architectural assets.',
-    image: '/images/service-sports-coating.jpg',
+    image: '/images/service-sports-coating.webp',
     imageAlt: 'Top-down aerial view of vibrant azure blue and deep navy sports court with crisp white lines',
     specs: [
       { label: 'Layers', value: '5 to 8 Layer Cushion Sys' },
@@ -466,7 +473,7 @@ export const SHOWCASE_PROJECTS = [
     category: 'rehab' as DivisionId,
     tag: 'Structural Rehab',
     location: 'Commercial Tower Core',
-    image: '/images/service-rcc-rehab.jpg',
+    image: '/images/service-rcc-rehab.webp',
     highlight: 'Micro-concrete jacketing & zinc-rich rebar passivation across distressed load-bearing columns.',
   },
   {
@@ -475,7 +482,7 @@ export const SHOWCASE_PROJECTS = [
     category: 'new-project' as DivisionId,
     tag: 'PU Flooring',
     location: 'Basement & Podium Deck',
-    image: '/images/service-pu-flooring.jpg',
+    image: '/images/service-pu-flooring.webp',
     highlight: 'Multi-coat elastomeric PU system with anti-skid quartz ramps and crisp azure bay markings.',
   },
   {
@@ -484,7 +491,7 @@ export const SHOWCASE_PROJECTS = [
     category: 'new-project' as DivisionId,
     tag: 'Sports Coatings',
     location: 'Outdoor Clubhouse Deck',
-    image: '/images/service-sports-coating.jpg',
+    image: '/images/service-sports-coating.webp',
     highlight: 'Multi-layer cushioned acrylic playing system finished in signature deep navy, azure & crisp white.',
   },
   {
@@ -493,7 +500,7 @@ export const SHOWCASE_PROJECTS = [
     category: 'new-project' as DivisionId,
     tag: 'Waterproofing',
     location: 'Exposed Roof Terrace',
-    image: '/images/service-waterproofing.jpg',
+    image: '/images/service-waterproofing.webp',
     highlight: 'Seamless hydrophobic membrane engineered for ponded water protection and zero-seepage performance.',
   },
   {
@@ -502,7 +509,7 @@ export const SHOWCASE_PROJECTS = [
     category: 'rehab' as DivisionId,
     tag: 'Joints & Grouting',
     location: 'Retaining Wall & Podium',
-    image: '/images/service-grouting.jpg',
+    image: '/images/service-grouting.webp',
     highlight: 'High-pressure packer injection combined with elastomeric movement-grade expansion joint sealing.',
   },
   {
@@ -511,7 +518,7 @@ export const SHOWCASE_PROJECTS = [
     category: 'rehab' as DivisionId,
     tag: 'Exterior Paints',
     location: 'Contemporary Commercial Facade',
-    image: '/images/service-exterior-paint.jpg',
+    image: '/images/service-exterior-paint.webp',
     highlight: 'Crack-bridging elastomeric exterior paint finish delivering bright white permanence and UV stability.',
   },
 ]

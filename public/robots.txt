@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://skeinfracare.in/sitemap.xml
+Sitemap: https://www.skeinfracare.in/sitemap.xml

@@ -1,15 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
-import { SERVICES, getWhatsAppUrl } from '../data/skData'
+import { ArrowRight, Calendar, ChevronDown, Menu, Phone, X } from 'lucide-react'
+import { CONTACT, SERVICES, getCallUrl, getWhatsAppUrl } from '../data/skData'
 import { SkLogo } from './SkLogo'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
 interface NavbarProps {
   onSelectService: (serviceId: string) => void
+  onOpenBooking: (preselectServiceId?: string) => void
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onSelectService }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onSelectService, onOpenBooking }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
@@ -211,14 +212,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectService }) => {
 
         <div className="flex items-center gap-3">
           <a
-            href={getWhatsAppUrl()}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 bg-[#081931] hover:bg-[#0077E6] text-white px-5 py-2.5 text-[13px] font-medium tracking-wide transition-colors"
+            href={getCallUrl()}
+            className="hidden xl:inline-flex items-center gap-1.5 text-[13px] font-medium text-[#081931] hover:text-[#0077E6] transition-colors whitespace-nowrap"
           >
-            <WhatsAppIcon className="h-4 w-4" />
-            WhatsApp Us
+            <Phone className="h-3.5 w-3.5 text-[#0077E6]" />
+            {CONTACT.whatsappDisplay}
           </a>
+
+          <button
+            type="button"
+            onClick={() => onOpenBooking()}
+            className="hidden sm:inline-flex items-center gap-2 bg-[#081931] hover:bg-[#0077E6] text-white px-5 py-2.5 text-[13px] font-medium tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <Calendar className="h-3.5 w-3.5" />
+            Book Site Visit
+          </button>
 
           <button
             type="button"
@@ -330,17 +338,38 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectService }) => {
                 Contact
               </a>
 
-              <div className="pt-4">
-                <a
-                  href={getWhatsAppUrl()}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#081931] hover:bg-[#0077E6] text-white py-3.5 text-sm font-medium transition-colors"
+              <div className="pt-4 space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false)
+                    onOpenBooking()
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#081931] hover:bg-[#0077E6] text-white py-3.5 text-sm font-medium transition-colors cursor-pointer"
                 >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  Contact on WhatsApp
-                </a>
+                  <Calendar className="h-4 w-4" />
+                  Book Site Visit
+                </button>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <a
+                    href={getCallUrl()}
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center justify-center gap-2 border border-[#081931] text-[#081931] py-3 text-sm font-medium"
+                  >
+                    <Phone className="h-4 w-4 text-[#0077E6]" />
+                    Call Now
+                  </a>
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white py-3 text-sm font-medium"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    WhatsApp
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>

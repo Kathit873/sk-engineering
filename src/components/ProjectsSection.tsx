@@ -58,7 +58,10 @@ export const ProjectsSection: React.FC = () => {
                 <img
                   src={project.image}
                   alt={project.title}
+                  width={1152}
+                  height={864}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
               </div>
@@ -105,7 +108,14 @@ export const ProjectsSection: React.FC = () => {
                 <X className="h-5 w-5" />
               </button>
               <div className="aspect-[16/10] bg-[#081931] overflow-hidden">
-                <img src={active.image} alt={active.title} className="h-full w-full object-cover" />
+                <img
+                  src={active.image}
+                  alt={active.title}
+                  width={1152}
+                  height={864}
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
               </div>
               <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
                 <div>
