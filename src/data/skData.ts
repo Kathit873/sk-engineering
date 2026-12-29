@@ -268,39 +268,6 @@ export const INFRASTRUCTURE_STATS: InfrastructureStat[] = [
   { value: '150-bar', label: 'Industrial Water-Jet Units' },
 ]
 
-export interface InfrastructureItem {
-  number: string
-  title: string
-  description: string
-}
-
-export const INFRASTRUCTURE_ITEMS: InfrastructureItem[] = [
-  {
-    number: '01',
-    title: 'Specialized Application Machinery',
-    description:
-      'Equipped with high-pressure Cementitious, Epoxy, and PU injection grouting pumps, airless paint/coating spray systems, and 150-bar industrial water-jet cleaning units.',
-  },
-  {
-    number: '02',
-    title: 'Heavy Civil & Anchoring Fleet',
-    description:
-      'In-house fleet of concrete mixers, needle vibrators, heavy-duty breakers, cutters, metal detectors, and precision rebar/anchoring systems (BOSCH & HILTI).',
-  },
-  {
-    number: '03',
-    title: 'Scaffolding & Shuttering Capacity',
-    description:
-      'Ready-to-deploy in-house stock of 30,000+ sq. ft. of scaffolding, 7,500+ sq. ft. of column and slab formwork, and 600+ steel props and wooden beams for rapid site mobilization.',
-  },
-  {
-    number: '04',
-    title: 'Office, Safety & Technical Backing',
-    description:
-      'Supported by an owned administrative office in Surat (513 sq. ft.), strict PPE safety compliance across all sites, and tie-ups with structural consultants and testing laboratories.',
-  },
-]
-
 export const SHOWCASE_PROJECTS = [
   {
     id: 'p1',

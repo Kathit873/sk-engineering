@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { INFRASTRUCTURE_ITEMS, INFRASTRUCTURE_STATS } from '../data/skData'
+import { INFRASTRUCTURE_STATS } from '../data/skData'
 import { CountUp } from './CountUp'
 import { Reveal, RuleDraw } from './Reveal'
 
@@ -34,7 +34,7 @@ export const InfrastructureSection: React.FC = () => {
 
         {/* Real Site Scaffolding & Assessment Visual with gentle unveil */}
         <Reveal delay={0.08}>
-          <figure className="mt-12 mb-4 bg-[#F5F7FA] border border-[#DDE3EC] group overflow-hidden">
+          <figure className="mt-12 bg-[#F5F7FA] border border-[#DDE3EC] group overflow-hidden">
             <div className="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-[#081931]">
               <motion.img
                 src="/images/real-building-scaffolding.webp"
@@ -56,32 +56,6 @@ export const InfrastructureSection: React.FC = () => {
             </figcaption>
           </figure>
         </Reveal>
-
-        {/* Clean 2x2 Architectural Capability Grid */}
-        <div className="grid md:grid-cols-2 border-b border-[#DDE3EC]">
-          {INFRASTRUCTURE_ITEMS.map((item, idx) => (
-            <Reveal
-              key={item.number}
-              delay={idx * 0.08}
-              className={`group py-10 sm:py-12 ${
-                idx % 2 === 0 ? 'md:pr-12 md:border-r md:border-[#DDE3EC]' : 'md:pl-12'
-              } ${idx < 2 ? 'border-b border-[#DDE3EC]' : 'border-b md:border-b-0 border-[#DDE3EC] last:border-b-0'}`}
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <span className="text-xs font-semibold text-[#0077E6] tabular-nums">
-                  {item.number}
-                </span>
-                <span className="h-px w-0 group-hover:w-10 bg-[#0077E6] transition-all duration-300" aria-hidden="true" />
-              </div>
-              <h3 className="font-display font-semibold text-xl text-[#081931] group-hover:text-[#0077E6] transition-colors">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-[15px] leading-[1.7] text-[#3B4E68] max-w-lg">
-                {item.description}
-              </p>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   )
