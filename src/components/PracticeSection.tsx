@@ -1,19 +1,38 @@
-import React from 'react'
-import { Reveal, RuleDraw } from './Reveal'
+import React, { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { DrawRule, WordReveal } from './MotionPrimitives'
+import { Reveal } from './Reveal'
 
 export const PracticeSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  })
+  // Subtle opposing horizontal glide (inspired by itsah manifesto)
+  const leftGlide = useTransform(scrollYProgress, [0, 1], [-22, 22])
+  const rightGlide = useTransform(scrollYProgress, [0, 1], [22, -22])
+
   return (
-    <section id="practice" className="bg-white py-24 sm:py-28 lg:py-32 border-b border-[#DDE3EC]">
+    <section
+      id="practice"
+      ref={sectionRef}
+      className="bg-white pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-24 overflow-hidden"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
-          <Reveal className="lg:col-span-4">
+          <div className="lg:col-span-4">
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0077E6]">
               Our Practice
             </h2>
             <p className="mt-4 font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#081931] leading-snug">
-              Practical civil engineering built around longevity, not shortcuts.
+              <WordReveal
+                text="Practical civil engineering built around longevity, not shortcuts."
+                highlightWords={['longevity,']}
+                highlightClassName="text-[#0077E6]"
+              />
             </p>
-          </Reveal>
+          </div>
 
           <div className="lg:col-span-8">
             <Reveal delay={0.1}>
@@ -22,7 +41,7 @@ export const PracticeSection: React.FC = () => {
               </p>
             </Reveal>
 
-            <RuleDraw className="mt-14 bg-[#DDE3EC]" delay={0.18} />
+            <DrawRule tone="light" className="mt-14" delay={150} />
 
             <div className="pt-10 grid sm:grid-cols-3 gap-8">
               {[
@@ -39,7 +58,7 @@ export const PracticeSection: React.FC = () => {
                   body: 'Disciplined surface preparation, supervised application stages, and verification testing before handover.',
                 },
               ].map((item, idx) => (
-                <Reveal key={item.title} delay={0.12 + idx * 0.09}>
+                <Reveal key={item.title} delay={0.1 + idx * 0.08}>
                   <div className="group">
                     <div className="h-[2px] w-7 bg-[#0077E6] group-hover:w-12 transition-all duration-300 mb-4" />
                     <div className="font-display font-semibold text-base text-[#081931]">
@@ -51,6 +70,22 @@ export const PracticeSection: React.FC = () => {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Opposing Scroll-Scrubbed Typographic Statement */}
+        <div className="mt-20 pt-10 border-t border-[#DDE3EC] select-none pointer-events-none hidden md:block">
+          <motion.div
+            style={{ x: leftGlide }}
+            className="font-display font-bold uppercase tracking-[-0.03em] text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] text-[#081931]"
+          >
+            Built for strength.
+          </motion.div>
+          <motion.div
+            style={{ x: rightGlide }}
+            className="text-right font-display font-bold uppercase tracking-[-0.03em] text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] text-[#0077E6]"
+          >
+            Restored to last.
+          </motion.div>
         </div>
       </div>
     </section>

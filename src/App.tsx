@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { MotionConfig } from 'framer-motion'
+import { ArchitecturalCurtain } from './components/ArchitecturalCurtain'
 import { ContactBand } from './components/ContactBand'
+import { DualMarquee } from './components/DualMarquee'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Footer } from './components/Footer'
 import { InfrastructureSection } from './components/InfrastructureSection'
@@ -10,6 +12,7 @@ import { ProjectsSection } from './components/ProjectsSection'
 import { ScrollProgress } from './components/ScrollProgress'
 import { ServicesSection } from './components/ServicesSection'
 import { SiteVisitModal } from './components/SiteVisitModal'
+import { StudioCursor } from './components/StudioCursor'
 import PerspectiveTunnelHero from './components/ui/perspective-tunnel-hero'
 import { SERVICES } from './data/skData'
 
@@ -28,6 +31,8 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-white text-[#081931]">
+        <ArchitecturalCurtain />
+        <StudioCursor />
         <Navbar
           onSelectService={setSelectedServiceId}
           onOpenBooking={handleOpenBooking}
@@ -36,6 +41,7 @@ export function App() {
         <main>
           <PerspectiveTunnelHero onOpenBooking={() => handleOpenBooking()} />
           <PracticeSection />
+          <DualMarquee />
           <ServicesSection
             selectedServiceId={selectedServiceId}
             onSelectService={setSelectedServiceId}
