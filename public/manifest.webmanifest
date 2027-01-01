@@ -1,0 +1,16 @@
+{
+  "name": "S K Engineering — Structural Rehabilitation & Specialised Engineering",
+  "short_name": "S K Engineering",
+  "description": "Engineering the past, present and beyond. RCC building repairs, injection grouting, waterproofing systems, industrial flooring, and protective coatings in Surat, Gujarat.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#081931",
+  "theme_color": "#081931",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

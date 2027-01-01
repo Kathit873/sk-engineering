@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion'
 import { ArchitecturalCurtain } from './components/ArchitecturalCurtain'
 import { ContactBand } from './components/ContactBand'
 import { DualMarquee } from './components/DualMarquee'
+import { FaqSection } from './components/FaqSection'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Footer } from './components/Footer'
 import { InfrastructureSection } from './components/InfrastructureSection'
@@ -49,6 +50,7 @@ export function App() {
           />
           <InfrastructureSection />
           <ProjectsSection />
+          <FaqSection />
           <ContactBand onOpenBooking={() => handleOpenBooking()} />
         </main>
         <Footer

@@ -10,14 +10,24 @@ export const ArchitecturalCurtain: React.FC = () => {
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return false
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+    try {
+      if (window.sessionStorage.getItem('sk_curtain_seen') === '1') return false
+    } catch {
+      // Ignore storage access errors in private browsing
+    }
     return true
   })
   const [pct, setPct] = useState(0)
 
   useEffect(() => {
     if (!visible) return
+    try {
+      window.sessionStorage.setItem('sk_curtain_seen', '1')
+    } catch {
+      // Ignore storage access errors
+    }
     const start = performance.now()
-    const duration = 850
+    const duration = 680
     let raf = 0
 
     const tick = (now: number) => {
